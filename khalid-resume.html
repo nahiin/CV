@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khalid Bin Shafique — Data & AI Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --mid: #888;
+    --border: #d0cec8;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --mono: 'DM Mono', 'Courier New', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--mono);
+    font-weight: 300;
+    font-size: 13.5px;
+    line-height: 1.75;
+    cursor: default;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: .6;
+  }
+
+  /* ── LAYOUT ── */
+  .site { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+  /* ── SIDEBAR ── */
+  aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 3rem 2rem;
+    background: var(--black);
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  aside::after {
+    content: 'KBS';
+    position: absolute;
+    bottom: -2rem;
+    right: -1.5rem;
+    font-family: var(--serif);
+    font-size: 9rem;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .sidebar-name {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    line-height: 1.15;
+    margin-bottom: .5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .sidebar-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: rgba(255,255,255,.45);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  nav { flex: 1; }
+
+  nav a {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: rgba(255,255,255,.4);
+    text-decoration: none;
+    padding: .45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    transition: color .2s;
+    position: relative;
+  }
+  nav a::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 1px;
+    background: var(--white);
+    transition: width .2s;
+  }
+  nav a:hover { color: rgba(255,255,255,.9); }
+  nav a:hover::before { width: 1.4rem; }
+  nav a.active { color: var(--white); }
+  nav a.active::before { width: 1.4rem; }
+
+  .sidebar-contact {
+    margin-top: auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,.1);
+  }
+  .sidebar-contact a {
+    display: block;
+    font-size: 10.5px;
+    color: rgba(255,255,255,.4);
+    text-decoration: none;
+    margin-bottom: .35rem;
+    transition: color .2s;
+    word-break: break-all;
+  }
+  .sidebar-contact a:hover { color: rgba(255,255,255,.9); }
+
+  /* ── MAIN ── */
+  main { padding: 5rem 5rem 8rem 5rem; max-width: 780px; }
+
+  /* ── HERO ── */
+  .hero { margin-bottom: 6rem; }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--mid);
+  }
+
+  .hero-summary {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #3a3a3a;
+    max-width: 560px;
+    border-left: 2px solid var(--black);
+    padding-left: 1.5rem;
+  }
+
+  /* ── SECTIONS ── */
+  section { margin-bottom: 5rem; }
+
+  .section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .2em;
+    color: var(--mid);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-item { margin-bottom: 3rem; position: relative; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .3rem;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  .exp-date {
+    font-size: 10.5px;
+    color: var(--mid);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .exp-company {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--mid);
+    margin-bottom: 1rem;
+  }
+
+  .exp-bullets { list-style: none; }
+
+  .exp-bullets li {
+    font-size: 13px;
+    line-height: 1.7;
+    padding: .35rem 0 .35rem 1.2rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    color: #2a2a2a;
+  }
+  .exp-bullets li:last-child { border-bottom: none; }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--mid);
+    font-size: 11px;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .edu-item:first-child { border-top: 1px solid var(--border); }
+
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1rem;
+    margin-bottom: .2rem;
+  }
+  .edu-school {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--mid);
+  }
+  .edu-year {
+    font-size: 11px;
+    color: var(--mid);
+    white-space: nowrap;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .skill-group { display: flex; gap: 1.5rem; align-items: baseline; flex-wrap: wrap; }
+
+  .skill-cat {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .15em;
+    color: var(--mid);
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+  .tag {
+    font-size: 11.5px;
+    padding: .2rem .65rem;
+    border: 1px solid var(--border);
+    letter-spacing: .03em;
+    transition: background .15s, color .15s, border-color .15s;
+    cursor: default;
+  }
+  .tag:hover {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+
+  /* ── LEADERSHIP ── */
+  .lead-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+  .lead-item:first-child { border-top: 1px solid var(--border); }
+
+  .lead-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-bottom: .25rem; }
+  .lead-role { font-family: var(--serif); font-size: 1rem; }
+  .lead-date { font-size: 10.5px; color: var(--mid); }
+  .lead-org { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--mid); margin-bottom: .75rem; }
+
+  .lead-item ul { list-style: none; }
+  .lead-item ul li {
+    font-size: 13px;
+    padding: .2rem 0 .2rem 1.2rem;
+    position: relative;
+    color: #2a2a2a;
+  }
+  .lead-item ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--mid);
+    font-size: 11px;
+  }
+
+  /* ── MISC ROWS ── */
+  .misc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .misc-row:first-child { border-top: 1px solid var(--border); }
+  .misc-row-label { color: var(--mid); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+
+  /* ── LANGUAGES ── */
+  .lang-row { display: flex; gap: 3rem; margin-top: .5rem; flex-wrap: wrap; }
+  .lang-item { display: flex; flex-direction: column; gap: .2rem; }
+  .lang-name { font-family: var(--serif); font-size: 1.1rem; }
+  .lang-level { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--mid); }
+
+  /* ── REFERENCES ── */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  .ref-card {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    transition: border-color .2s;
+  }
+  .ref-card:hover { border-color: var(--black); }
+  .ref-name { font-family: var(--serif); font-size: 1rem; margin-bottom: .2rem; }
+  .ref-title { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--mid); margin-bottom: .7rem; line-height: 1.5; }
+  .ref-email { font-size: 12px; color: var(--black); text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color .2s; }
+  .ref-email:hover { border-color: var(--black); }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 6rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--mid);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .site { grid-template-columns: 1fr; }
+    aside {
+      position: relative;
+      height: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem 1.5rem;
+    }
+    aside::after { display: none; }
+    nav { display: none; }
+    .sidebar-contact { margin-top: 0; padding-top: 0; border-top: none; display: flex; flex-wrap: wrap; gap: .75rem; }
+    .sidebar-contact a { display: inline; margin-bottom: 0; }
+    main { padding: 3rem 1.5rem 5rem; }
+    .refs { grid-template-columns: 1fr; }
+    .skill-cat { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site">
+
+  <!-- ── SIDEBAR ── -->
+  <aside>
+    <div class="sidebar-name">Khalid<br>Bin Shafique</div>
+    <div class="sidebar-title">Data & AI Professional<br>CS (AI) Graduate</div>
+
+    <nav id="sidebar-nav">
+      <a href="#summary">Summary</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#languages">Languages</a>
+      <a href="#references">References</a>
+    </nav>
+
+    <div class="sidebar-contact">
+      <a href="mailto:khalidbshafique@gmail.com">khalidbshafique@gmail.com</a>
+      <a href="tel:+966508628980">+966 508 628 980</a>
+      <a>Dammam 32243, Saudi Arabia</a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- HERO -->
+    <div class="hero fade-in">
+      <div class="hero-eyebrow">Available for opportunities</div>
+      <h1>Data,<br><em>AI</em> &amp;<br>Intelligence.</h1>
+      <p class="hero-summary">Results-driven Data &amp; AI professional with 4+ years of experience in data infrastructure management, business intelligence, and AI-driven automation. Skilled in integrating AI tools (OpenAI, Claude, Gemini) into client workflows, building Power BI dashboards, and automating processes with Python and VBA. Experienced in onboarding clients onto AI platforms and translating AI capabilities into measurable business outcomes across reporting, SEO, and lead generation.</p>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">Experience</div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-header">
+          <div class="exp-role">Data Infrastructure Manager</div>
+          <div class="exp-date">Aug 2021 — Present</div>
+        </div>
+        <div class="exp-company">Rayze Digital Ltd. · London, UK · Remote</div>
+        <ul class="exp-bullets">
+          <li>Automated weekly reports using Excel VBA, reducing analysis time from 2 hours to approximately 20 minutes.</li>
+          <li>Created complex DAX-driven Power BI dashboards to track tenant applications across 200+ properties efficiently.</li>
+          <li>Applied Python for data cleaning, reducing the data cleaning process time from 3 hours to 45 minutes.</li>
+          <li>Analyzed complex SQL code to provide recommendations for data modeling and relationship creation.</li>
+          <li>Integrated multiple AI platforms (OpenAI, Claude, Google Gemini) into client workflows, enabling automation across reporting, content generation, SEO, and lead generation pipelines.</li>
+          <li>Designed and delivered structured AI onboarding programs for clients, covering tool selection, prompt engineering, and integration into existing business processes.</li>
+          <li>Built AI-assisted content and SEO automation workflows, reducing manual production time while improving output consistency and search performance.</li>
+          <li>Automated lead generation and CRM workflows using AI tools integrated with Pipedrive and Klaviyo, improving lead qualification speed and reducing manual data entry.</li>
+          <li>Evaluated and recommended AI tooling strategies tailored to each client's technical maturity, ensuring smooth adoption and measurable ROI from AI investments.</li>
+          <li>Established and enforced data governance policies to ensure data integrity, privacy, and regulatory compliance.</li>
+          <li>Analyzed website visitor volume and sources via Google Analytics 4 and Search Console, resulting in a 37% increase in user traffic and a 34% increase in engaged sessions.</li>
+          <li>Developed the company's first lead-conversion dynamic dashboards in Power BI, integrating data from multiple sources.</li>
+          <li>Conducted SEO site audits and marketing material reviews, achieving a 15% improvement in website health scores.</li>
+          <li>Monitored and optimized paid ad campaigns, achieving an 11% reduction in advertising costs while maintaining performance.</li>
+          <li>Secured the company's first SEO client through a targeted proposal, generating an additional CAD 10,000 in revenue.</li>
+          <li>Conducted linear regression and sales forecasting using Python to predict future business performance.</li>
+          <li>Mentored junior developers and managed data needs for client sites including tap.global, strabo.app, and myraindrop.co.uk.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-header">
+          <div class="exp-role">Web Developer &amp; Project Manager</div>
+          <div class="exp-date">Feb 2021 — Aug 2021</div>
+        </div>
+        <div class="exp-company">Makeshift · Helsinki, Finland · Remote</div>
+        <ul class="exp-bullets">
+          <li>Co-founded the company, defined its vision and service offering, and established the operational foundation from the ground up.</li>
+          <li>Led a cross-functional remote team of developers and designers, coordinating daily standups, sprint planning, and delivery reviews to keep projects on schedule.</li>
+          <li>Owned the full client acquisition pipeline — prospecting, outreach, proposal writing, pricing negotiations, and contract closeouts — growing the client base from zero.</li>
+          <li>Acted as primary client-facing project manager throughout the delivery lifecycle, managing expectations, communicating progress, and handling scope changes across all active accounts.</li>
+          <li>Served as product owner on all builds, translating client briefs into feature requirements, user stories, and acceptance criteria for the development team.</li>
+          <li>Prioritized and maintained the product backlog for each client project, balancing business value, technical constraints, and deadline pressure.</li>
+          <li>Directed project planning, timelines, and budgets, maintaining margin targets while delivering quality work across simultaneous client engagements.</li>
+          <li>Coordinated end-to-end delivery of websites for clients including harmonya.com, theguestbook.com, and storylake.com, overseeing design, development, QA, and launch.</li>
+          <li>Led product development using no-code platforms (Bubble.io, WordPress) and aligned feature roadmaps with each client's digital marketing strategy and growth goals.</li>
+          <li>Developed and executed inbound and outbound marketing initiatives to generate leads, including content marketing, cold email campaigns, and LinkedIn outreach.</li>
+          <li>Designed and optimized client landing pages and conversion funnels, applying UX best practices to improve lead capture and user engagement.</li>
+          <li>Established and monitored KPIs across product and marketing teams, producing weekly performance reports to guide decision-making and accountability.</li>
+          <li>Ran A/B testing campaigns using Unbounce for landing page optimization, iterating on copy, layout, and CTAs based on conversion data.</li>
+          <li>Managed vendor and freelancer relationships, onboarding external contributors and maintaining quality standards across all deliverables.</li>
+          <li>Contributed to business development strategy, identifying new market segments and refining the agency's positioning and service packages to improve win rates.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-header">
+          <div class="exp-role">Database Manager</div>
+          <div class="exp-date">Feb 2020 — Mar 2021</div>
+        </div>
+        <div class="exp-company">Merak Education · Chittagong, Bangladesh · Remote · Part-time</div>
+        <ul class="exp-bullets">
+          <li>Owned and administered the core student and staff database system, ensuring data accuracy, integrity, and accessibility across all academic and administrative records.</li>
+          <li>Diagnosed and resolved software bugs and performance issues in the operational management system, reducing downtime and improving reliability for daily institutional use.</li>
+          <li>Designed and implemented database schema improvements to better accommodate enrollment growth and streamline record retrieval for staff.</li>
+          <li>Built and maintained automated reporting workflows that generated attendance, performance, and enrollment summaries for management on a scheduled basis.</li>
+          <li>Managed user access controls and permissions across the database system, ensuring appropriate data visibility for staff at each level of the organisation.</li>
+          <li>Planned and executed digital and print marketing campaigns to support student enrollment drives, coordinating messaging, targeting, and distribution across channels.</li>
+          <li>Tracked campaign performance metrics and produced post-campaign reports with insights and recommendations for future outreach efforts.</li>
+          <li>Authored and maintained technical documentation for internal systems, including user guides, onboarding materials, and database maintenance procedures.</li>
+          <li>Collaborated with academic coordinators to identify operational pain points and translate them into technical improvements within the management platform.</li>
+          <li>Supported onboarding of new administrative staff by training them on the database system and internal tools, ensuring smooth adoption of workflows.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-label">Education</div>
+
+      <div class="fade-in">
+        <div class="edu-item">
+          <div>
+            <div class="edu-degree">Bachelor of Computer Science — Artificial Intelligence</div>
+            <div class="edu-school">International Islamic University Malaysia (IIUM), Kuala Lumpur</div>
+          </div>
+          <div class="edu-year">2017 — 2022</div>
+        </div>
+        <div class="edu-item">
+          <div>
+            <div class="edu-degree">Advanced Level (A-Level)</div>
+            <div class="edu-school">GCE Cambridge International · Private Candidate</div>
+          </div>
+          <div class="edu-year">2016</div>
+        </div>
+        <div class="edu-item">
+          <div>
+            <div class="edu-degree">Ordinary Level (O-Level / IGCSE)</div>
+            <div class="edu-school">Bangladesh International School Dammam</div>
+          </div>
+          <div class="edu-year">2014</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">Skills</div>
+
+      <div class="skills-grid fade-in">
+        <div class="skill-group">
+          <div class="skill-cat">Programming &amp; Data</div>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">C/C++</span>
+            <span class="tag">Java</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">CSS / HTML</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Keras / TensorFlow</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Tools &amp; Platforms</div>
+          <div class="skill-tags">
+            <span class="tag">Power BI (DAX)</span>
+            <span class="tag">Google Analytics 4</span>
+            <span class="tag">Excel VBA</span>
+            <span class="tag">Webflow</span>
+            <span class="tag">React.js</span>
+            <span class="tag">Bubble.io</span>
+            <span class="tag">WordPress</span>
+            <span class="tag">Figma</span>
+            <span class="tag">OpenCV</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Marketing &amp; CRM</div>
+          <div class="skill-tags">
+            <span class="tag">SEO Auditing</span>
+            <span class="tag">Email Marketing</span>
+            <span class="tag">CRM Management</span>
+            <span class="tag">Klaviyo</span>
+            <span class="tag">Mailchimp</span>
+            <span class="tag">Pipedrive</span>
+            <span class="tag">A/B Testing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section id="leadership">
+      <div class="section-label">Leadership &amp; Extracurricular</div>
+
+      <div class="fade-in">
+        <div class="lead-item">
+          <div class="lead-header">
+            <div class="lead-role">President — Big Data &amp; AI Club</div>
+            <div class="lead-date">Nov 2023 — Jun 2024</div>
+          </div>
+          <div class="lead-org">International Islamic University Malaysia</div>
+          <ul>
+            <li>Developed session agendas and bootcamp curricula through secondary research findings.</li>
+            <li>Directed digital marketing initiatives, managed funding allocation, and oversaw club hiring process.</li>
+            <li>Organized the Analytics Cup competition providing a platform for practical data analysis challenges.</li>
+            <li>Conducted Excel, Power BI, and SQL sessions for Business Analytics students.</li>
+          </ul>
+        </div>
+
+        <div class="lead-item">
+          <div class="lead-header">
+            <div class="lead-role">Debate Club Member</div>
+            <div class="lead-date">Aug 2017 — Jul 2019</div>
+          </div>
+          <div class="lead-org">International Islamic University Malaysia</div>
+        </div>
+
+        <div class="lead-item">
+          <div class="lead-header">
+            <div class="lead-role">Student Council Volunteer</div>
+            <div class="lead-date">Oct 2018 — Jan 2020</div>
+          </div>
+          <div class="lead-org">International Islamic University Malaysia</div>
+        </div>
+
+        <div class="lead-item">
+          <div class="lead-header">
+            <div class="lead-role">School Web Editor</div>
+            <div class="lead-date">Jan 2013 — Dec 2015</div>
+          </div>
+          <div class="lead-org">Bangladesh International School Dammam</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section id="languages">
+      <div class="section-label">Languages</div>
+      <div class="lang-row fade-in">
+        <div class="lang-item">
+          <div class="lang-name">Bengali</div>
+          <div class="lang-level">Native</div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-name">English</div>
+          <div class="lang-level">Fluent · IELTS 8.0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references">
+      <div class="section-label">References</div>
+      <div class="refs fade-in">
+        <div class="ref-card">
+          <div class="ref-name">Dr. Sharyar Wani</div>
+          <div class="ref-title">Assistant Professor<br>Faculty of ICT, IIUM</div>
+          <a href="mailto:sharyarwani@iium.edu.my" class="ref-email">sharyarwani@iium.edu.my</a>
+        </div>
+        <div class="ref-card">
+          <div class="ref-name">Yaser Ayub</div>
+          <div class="ref-title">Founder<br>Rayze Digital Ltd., United Kingdom</div>
+          <a href="mailto:yas@yaser.uk" class="ref-email">yas@yaser.uk</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="fade-in">
+      <span>Khalid Bin Shafique · Dammam, Saudi Arabia</span>
+      <span>khalidbshafique@gmail.com · +966 508 628 980</span>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id], #summary');
+  const navLinks = document.querySelectorAll('#sidebar-nav a');
+
+  const heroEl = document.querySelector('.hero');
+  if (heroEl) heroEl.id = 'summary';
+
+  const scrollObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  document.querySelectorAll('section[id], .hero').forEach(s => scrollObs.observe(s));
+</script>
+</body>
+</html>
